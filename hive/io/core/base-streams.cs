@@ -1,4 +1,6 @@
-﻿public interface Stream: IDisposable, IAsyncDisposable
+﻿namespace hive.io.core;
+
+public interface Stream: IDisposable, IAsyncDisposable
 {
 	bool isClosed { get; }
 	void close();
@@ -10,6 +12,12 @@
 		this.Dispose();
 		return ValueTask.CompletedTask;
 	}
+
+	public static readonly int defaultBufferSize = (1024 * 1024);
+	public static readonly int dynamicExpansionThreshold = 1024;
+	public static readonly int minimumBufferSize = 0;
+	public static readonly int minimumStoreSize = sizeof(byte);
+	public static readonly int defaultStoreSize = dynamicExpansionThreshold - 1;
 }
 
 public interface OutputStream: Stream
